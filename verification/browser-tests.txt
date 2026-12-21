@@ -1,0 +1,18 @@
+/ SmartPrep AI • SPPU Engineering Exam Platform • SPPU SmartPrep AI 2384
+about About & Team • SmartPrep AI • SPPU SmartPrep AI 2399
+calculator SPPU Passing & SGPA Calculator • SPPU SmartPrep AI 2272
+register Register Account • SPPU SmartPrep AI 275
+login Sign In • SPPU SmartPrep AI 317
+dashboard Dashboard • SPPU SmartPrep AI 2033
+pyq-analyzer PYQ Analyzer & Exam Predictor • All Branches • SPPU • SPPU SmartPrep AI 9153
+subjects Syllabus & Course Explorer • All Branches • SPPU • SPPU SmartPrep AI 5240
+syllabus Syllabus & Course Explorer • All Branches • SPPU • SPPU SmartPrep AI 5240
+syllabus-explorer Syllabus & Course Explorer • All Branches • SPPU • SPPU SmartPrep AI 5240
+profile Account Settings & Profile | SPPU SmartPrep AI • SPPU SmartPrep AI 1605
+settings Account Settings & Profile | SPPU SmartPrep AI • SPPU SmartPrep AI 1605
+billing Subscription Billing & Plan Quotas • SPPU SmartPrep AI • SPPU SmartPrep AI 1984
+subscription Subscription Billing & Plan Quotas • SPPU SmartPrep AI • SPPU SmartPrep AI 1984
+mock-tests Mock Exam Practice • SPPU SmartPrep AI 2704
+ai-notes AI Notes Generator • SPPU SmartPrep AI 1474
+ai-chat AI Exam Tutor • SPPU SmartPrep AI 2792
+Browser PASS

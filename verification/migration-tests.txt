@@ -1,0 +1,6 @@
+test_legacy_records (test_import.MigrationTest.test_legacy_records) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

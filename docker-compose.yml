@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      MONGO_URI: mongodb://mongo:27017/smartprep
+      REDIS_URL: redis://redis:6379
+      DEMO_ENABLED: "true"
+    volumes:
+      - appdata:/app/data
+    ports:
+      - "127.0.0.1:5001:5000"
+    depends_on: [mongo, redis]
+  frontend:
+    build:
+      context: ./frontend
+      target: production
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on: [backend]
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo:/data/db
+  redis:
+    image: redis:7-alpine
+volumes:
+  mongo:
+  appdata:

@@ -1,0 +1,1564 @@
+{
+  "knowledge": [
+    {
+      "match": "servlet|doget|dopost",
+      "subject": "Web Technology",
+      "definition": "A **Java Servlet** is a server-side Java component managed by a Web Container (e.g., Apache Tomcat) that handles HTTP requests and dynamically generates responses (`HTML`, `JSON`, `XML`). Its lifecycle is strictly controlled by three methods: `init()`, `service()`, and `destroy()`.",
+      "workingPoints": [
+        "**1. Loading & Instantiation:** The Web Container loads the Servlet `.class` file and creates a single instance using the no-arg constructor.",
+        "**2. Initialization (`init(ServletConfig config)`):** Executed **only once** at startup to allocate database pools and read `web.xml` init parameters.",
+        "**3. Request Handling (`service(req, res)`):** Invoked on a separate thread for **every request**, dispatching HTTP `GET` to `doGet()` and `POST` to `doPost()`.",
+        "**4. Destruction (`destroy()`):** Called **only once** before unloading the servlet so database connections and file handles are closed cleanly."
+      ],
+      "codeOrFormulaTitle": "Servlet Lifecycle Skeleton (Java)",
+      "codeLang": "java",
+      "codeOrFormula": "public class StudentServlet extends HttpServlet {\n  public void init() throws ServletException {\n    // Runs once: initialize DB connection pool\n  }\n  protected void doGet(HttpServletRequest req, HttpServletResponse res)\n      throws IOException {\n    res.setContentType(\"text/html\");\n    res.getWriter().println(\"<h1>SPPU SmartPrep</h1>\");\n  }\n  public void destroy() {\n    // Runs once: release resources\n  }\n}",
+      "comparisonHeaders": [
+        "Feature",
+        "doGet() Method",
+        "doPost() Method"
+      ],
+      "comparisonRows": [
+        [
+          "Data Visibility",
+          "Appended to URL query string (visible)",
+          "Sent inside HTTP request body (hidden)"
+        ],
+        [
+          "Data Size Limit",
+          "Limited (~2–8 KB URL cap)",
+          "Unlimited payload capacity"
+        ],
+        [
+          "Idempotency",
+          "Idempotent & cacheable",
+          "Non-idempotent (modifies server state)"
+        ],
+        [
+          "Security",
+          "Unsafe for passwords/tokens",
+          "Preferred for login & form submissions"
+        ]
+      ],
+      "advantages": [
+        "Platform-independent Java execution with thread-based concurrency (low memory per request).",
+        "Persistent lifecycle (`init()` runs once), avoiding CGI process-spawning overhead.",
+        "Seamless access to Session Tracking (`HttpSession`, Cookies) and JDBC APIs."
+      ],
+      "disadvantages": [
+        "Embedding large HTML markup inside `PrintWriter.println()` reduces maintainability compared to JSP.",
+        "Requires a Servlet Container (Tomcat/Jetty) and JVM runtime."
+      ],
+      "realWorldExample": "Enterprise banking login portals and university exam form submission APIs use `doPost()` for encrypted credentials and `HttpSession` tracking across pages.",
+      "vivaQuestions": [
+        {
+          "q": "How many times is `init()` called in a Servlet's lifetime?",
+          "a": "Exactly once when the Servlet instance is initialized by the Web Container."
+        },
+        {
+          "q": "Why is `doPost()` preferred over `doGet()` for login forms?",
+          "a": "`doPost()` sends credentials in the HTTP message body instead of exposing them in the URL."
+        }
+      ],
+      "notesTemplate": "# SPPU Topper Notes: ZZTOPICZZ\n**Subject:** Web Technology | **Target Score:** 8 Marks (In-Sem / End-Sem Ready)\n\n### 1. Standard Definition (1–2 Marks)\nA **Java Servlet** is a server-side Java component managed by a Web Container (e.g., Apache Tomcat) that handles HTTP requests and dynamically generates responses (`HTML`, `JSON`, `XML`). Its lifecycle is strictly controlled by three methods: `init()`, `service()`, and `destroy()`.\n\n### 2. Core Architecture & Working Principle (3 Marks)\n- **1. Loading & Instantiation:** The Web Container loads the Servlet `.class` file and creates a single instance using the no-arg constructor.\n- **2. Initialization (`init(ServletConfig config)`):** Executed **only once** at startup to allocate database pools and read `web.xml` init parameters.\n- **3. Request Handling (`service(req, res)`):** Invoked on a separate thread for **every request**, dispatching HTTP `GET` to `doGet()` and `POST` to `doPost()`.\n- **4. Destruction (`destroy()`):** Called **only once** before unloading the servlet so database connections and file handles are closed cleanly.\n\n### 3. Servlet Lifecycle Skeleton (Java)\n```java\npublic class StudentServlet extends HttpServlet {\n  public void init() throws ServletException {\n    // Runs once: initialize DB connection pool\n  }\n  protected void doGet(HttpServletRequest req, HttpServletResponse res)\n      throws IOException {\n    res.setContentType(\"text/html\");\n    res.getWriter().println(\"<h1>SPPU SmartPrep</h1>\");\n  }\n  public void destroy() {\n    // Runs once: release resources\n  }\n}\n```\n\n### 4. Comparative Analysis Table\n| Feature | doGet() Method | doPost() Method |\n| --- | --- | --- |\n| Data Visibility | Appended to URL query string (visible) | Sent inside HTTP request body (hidden) |\n| Data Size Limit | Limited (~2–8 KB URL cap) | Unlimited payload capacity |\n| Idempotency | Idempotent & cacheable | Non-idempotent (modifies server state) |\n| Security | Unsafe for passwords/tokens | Preferred for login & form submissions |\n\n### 5. Advantages & Limitations\n**Key Advantages:**\n- Platform-independent Java execution with thread-based concurrency (low memory per request).\n- Persistent lifecycle (`init()` runs once), avoiding CGI process-spawning overhead.\n- Seamless access to Session Tracking (`HttpSession`, Cookies) and JDBC APIs.\n\n**Limitations / Constraints:**\n- Embedding large HTML markup inside `PrintWriter.println()` reduces maintainability compared to JSP.\n- Requires a Servlet Container (Tomcat/Jetty) and JVM runtime.\n\n### 6. Real-World Engineering Application\nEnterprise banking login portals and university exam form submission APIs use `doPost()` for encrypted credentials and `HttpSession` tracking across pages.\n\n### 7. Examiner Marking Blueprint (How to Score 8/8)\n1. **Definition (1.5 Marks):** Open with exact standard IEEE/textbook terminology.\n2. **Labeled Block Diagram (2.5 Marks):** Reproduce the diagram above neatly with arrows and state/port names.\n3. **Working & Code/Formula (2.5 Marks):** Include the 4 numbered steps + exact formula/code block.\n4. **Comparison Table & Example (1.5 Marks):** Add the comparative table for top examiner marks.\n\n> **Exam Tip:** Draw the labeled diagram first on the right half of the answer sheet before explaining each block below it.\n\n### 8. Frequently Asked Viva Questions (With Model Answers)\n- **Q1: How many times is `init()` called in a Servlet's lifetime?**\n  **Ans:** Exactly once when the Servlet instance is initialized by the Web Container.\n- **Q2: Why is `doPost()` preferred over `doGet()` for login forms?**\n  **Ans:** `doPost()` sends credentials in the HTTP message body instead of exposing them in the URL.",
+      "tutorFull": "### SPPU 8-Mark Exam Answer: Web Technology\n\n#### 1. Standard Definition (1–2 Marks)\nA **Java Servlet** is a server-side Java component managed by a Web Container (e.g., Apache Tomcat) that handles HTTP requests and dynamically generates responses (`HTML`, `JSON`, `XML`). Its lifecycle is strictly controlled by three methods: `init()`, `service()`, and `destroy()`.\n\n#### 2. Technical Architecture & Working (3 Marks)\n- **1. Loading & Instantiation:** The Web Container loads the Servlet `.class` file and creates a single instance using the no-arg constructor.\n- **2. Initialization (`init(ServletConfig config)`):** Executed **only once** at startup to allocate database pools and read `web.xml` init parameters.\n- **3. Request Handling (`service(req, res)`):** Invoked on a separate thread for **every request**, dispatching HTTP `GET` to `doGet()` and `POST` to `doPost()`.\n- **4. Destruction (`destroy()`):** Called **only once** before unloading the servlet so database connections and file handles are closed cleanly.\n\n#### 3. Servlet Lifecycle Skeleton (Java)\n```java\npublic class StudentServlet extends HttpServlet {\n  public void init() throws ServletException {\n    // Runs once: initialize DB connection pool\n  }\n  protected void doGet(HttpServletRequest req, HttpServletResponse res)\n      throws IOException {\n    res.setContentType(\"text/html\");\n    res.getWriter().println(\"<h1>SPPU SmartPrep</h1>\");\n  }\n  public void destroy() {\n    // Runs once: release resources\n  }\n}\n```\n\n#### 4. Key Comparison Table (2 Marks)\n| Feature | doGet() Method | doPost() Method |\n| --- | --- | --- |\n| Data Visibility | Appended to URL query string (visible) | Sent inside HTTP request body (hidden) |\n| Data Size Limit | Limited (~2–8 KB URL cap) | Unlimited payload capacity |\n| Idempotency | Idempotent & cacheable | Non-idempotent (modifies server state) |\n| Security | Unsafe for passwords/tokens | Preferred for login & form submissions |\n\n#### 5. Real-World Application & Viva Tip\n- **Application:** Enterprise banking login portals and university exam form submission APIs use `doPost()` for encrypted credentials and `HttpSession` tracking across pages.\n- **Viva Q:** *How many times is `init()` called in a Servlet's lifetime?* → Exactly once when the Servlet instance is initialized by the Web Container.",
+      "tutorConcise": "### Quick SPPU Exam Answer (Web Technology)\n\n#### 1. Definition\nA **Java Servlet** is a server-side Java component managed by a Web Container (e.g., Apache Tomcat) that handles HTTP requests and dynamically generates responses (`HTML`, `JSON`, `XML`). Its lifecycle is strictly controlled by three methods: `init()`, `service()`, and `destroy()`.\n\n#### 2. Key Technical Points\n- **1. Loading & Instantiation:** The Web Container loads the Servlet `.class` file and creates a single instance using the no-arg constructor.\n- **2. Initialization (`init(ServletConfig config)`):** Executed **only once** at startup to allocate database pools and read `web.xml` init parameters.\n- **3. Request Handling (`service(req, res)`):** Invoked on a separate thread for **every request**, dispatching HTTP `GET` to `doGet()` and `POST` to `doPost()`.\n\n#### 3. Quick Formula / Code\n```java\npublic class StudentServlet extends HttpServlet {\n  public void init() throws ServletException {\n    // Runs once: initialize DB connection pool\n  }\n  protected void doGet(HttpServletRequest req, HttpServletResponse res)\n      throws IOException {\n    res.setContentType(\"text/html\");\n    res.getWriter().println(\"<h1>SPPU SmartPrep</h1>\");\n  }\n  public void destroy() {\n    // Runs once: release resources\n  }\n}\n```\n\n> **Examiner Tip:** Include a neat labeled block diagram and 1 real-world example to secure full 4/4 marks."
+    },
+    {
+      "match": "normaliz|1nf|2nf|3nf|bcnf",
+      "subject": "Database Management Systems (DBMS)",
+      "definition": "**Normalization** is the systematic process of decomposing relational database tables to eliminate **data redundancy** and prevent **insertion, update, and deletion anomalies** using Functional Dependencies (`X -> Y`).",
+      "workingPoints": [
+        "**1NF (First Normal Form):** Every attribute holds only **atomic (indivisible)** values with no repeating groups.",
+        "**2NF (Second Normal Form):** Must be in `1NF` and contain **no Partial Functional Dependency** (no non-prime attribute depends on a proper subset of a composite key).",
+        "**3NF (Third Normal Form):** Must be in `2NF` and contain **no Transitive Dependency** (`A -> B` and `B -> C` where `B` is non-prime).",
+        "**BCNF (Boyce-Codd Normal Form):** For every non-trivial dependency `X -> Y`, `X` must be a **Superkey**."
+      ],
+      "codeOrFormulaTitle": "Decomposition Example (Student-Course Schema)",
+      "codeLang": "sql",
+      "codeOrFormula": "-- Unnormalized: Student(PRN, Name, CourseID, CourseName, Instructor)\n-- Decomposed into 3NF / BCNF:\nCREATE TABLE Student (PRN VARCHAR(12) PRIMARY KEY, Name VARCHAR(80));\nCREATE TABLE Course  (CourseID VARCHAR(10) PRIMARY KEY, CourseName VARCHAR(80), Instructor VARCHAR(60));\nCREATE TABLE Enrolls (PRN VARCHAR(12), CourseID VARCHAR(10), PRIMARY KEY (PRN, CourseID));",
+      "comparisonHeaders": [
+        "Normal Form",
+        "Condition Removed",
+        "Mathematical Rule"
+      ],
+      "comparisonRows": [
+        [
+          "1NF",
+          "Multi-valued / nested attributes",
+          "Atomic domain values only"
+        ],
+        [
+          "2NF",
+          "Partial dependency",
+          "Non-prime depends on full Candidate Key"
+        ],
+        [
+          "3NF",
+          "Transitive dependency",
+          "LHS is Superkey OR RHS is Prime attribute"
+        ],
+        [
+          "BCNF",
+          "Overlapping candidate key anomalies",
+          "LHS X must ALWAYS be a Superkey"
+        ]
+      ],
+      "advantages": [
+        "Eliminates duplicate storage and prevents inconsistent updates across tables.",
+        "Guarantees lossless-join decomposition and preserves data integrity."
+      ],
+      "disadvantages": [
+        "Excessive normalization increases multi-table `JOIN` overhead during read-heavy queries.",
+        "Analytic OLAP workloads sometimes require intentional denormalization."
+      ],
+      "realWorldExample": "University ERP databases separate `Students`, `Subjects`, and `Marks` into BCNF relations so renaming a subject updates just one row without anomaly.",
+      "vivaQuestions": [
+        {
+          "q": "Every BCNF table is in 3NF, but is every 3NF table in BCNF?",
+          "a": "No. A 3NF table fails BCNF if a non-superkey determines a prime attribute."
+        },
+        {
+          "q": "What are the three database anomalies?",
+          "a": "Insertion anomaly, Update anomaly, and Deletion anomaly."
+        }
+      ],
+      "notesTemplate": "# SPPU Topper Notes: ZZTOPICZZ\n**Subject:** Database Management Systems (DBMS) | **Target Score:** 8 Marks (In-Sem / End-Sem Ready)\n\n### 1. Standard Definition (1–2 Marks)\n**Normalization** is the systematic process of decomposing relational database tables to eliminate **data redundancy** and prevent **insertion, update, and deletion anomalies** using Functional Dependencies (`X -> Y`).\n\n### 2. Core Architecture & Working Principle (3 Marks)\n- **1NF (First Normal Form):** Every attribute holds only **atomic (indivisible)** values with no repeating groups.\n- **2NF (Second Normal Form):** Must be in `1NF` and contain **no Partial Functional Dependency** (no non-prime attribute depends on a proper subset of a composite key).\n- **3NF (Third Normal Form):** Must be in `2NF` and contain **no Transitive Dependency** (`A -> B` and `B -> C` where `B` is non-prime).\n- **BCNF (Boyce-Codd Normal Form):** For every non-trivial dependency `X -> Y`, `X` must be a **Superkey**.\n\n### 3. Decomposition Example (Student-Course Schema)\n```sql\n-- Unnormalized: Student(PRN, Name, CourseID, CourseName, Instructor)\n-- Decomposed into 3NF / BCNF:\nCREATE TABLE Student (PRN VARCHAR(12) PRIMARY KEY, Name VARCHAR(80));\nCREATE TABLE Course  (CourseID VARCHAR(10) PRIMARY KEY, CourseName VARCHAR(80), Instructor VARCHAR(60));\nCREATE TABLE Enrolls (PRN VARCHAR(12), CourseID VARCHAR(10), PRIMARY KEY (PRN, CourseID));\n```\n\n### 4. Comparative Analysis Table\n| Normal Form | Condition Removed | Mathematical Rule |\n| --- | --- | --- |\n| 1NF | Multi-valued / nested attributes | Atomic domain values only |\n| 2NF | Partial dependency | Non-prime depends on full Candidate Key |\n| 3NF | Transitive dependency | LHS is Superkey OR RHS is Prime attribute |\n| BCNF | Overlapping candidate key anomalies | LHS X must ALWAYS be a Superkey |\n\n### 5. Advantages & Limitations\n**Key Advantages:**\n- Eliminates duplicate storage and prevents inconsistent updates across tables.\n- Guarantees lossless-join decomposition and preserves data integrity.\n\n**Limitations / Constraints:**\n- Excessive normalization increases multi-table `JOIN` overhead during read-heavy queries.\n- Analytic OLAP workloads sometimes require intentional denormalization.\n\n### 6. Real-World Engineering Application\nUniversity ERP databases separate `Students`, `Subjects`, and `Marks` into BCNF relations so renaming a subject updates just one row without anomaly.\n\n### 7. Examiner Marking Blueprint (How to Score 8/8)\n1. **Definition (1.5 Marks):** Open with exact standard IEEE/textbook terminology.\n2. **Labeled Block Diagram (2.5 Marks):** Reproduce the diagram above neatly with arrows and state/port names.\n3. **Working & Code/Formula (2.5 Marks):** Include the 4 numbered steps + exact formula/code block.\n4. **Comparison Table & Example (1.5 Marks):** Add the comparative table for top examiner marks.\n\n> **Exam Tip:** Draw the labeled diagram first on the right half of the answer sheet before explaining each block below it.\n\n### 8. Frequently Asked Viva Questions (With Model Answers)\n- **Q1: Every BCNF table is in 3NF, but is every 3NF table in BCNF?**\n  **Ans:** No. A 3NF table fails BCNF if a non-superkey determines a prime attribute.\n- **Q2: What are the three database anomalies?**\n  **Ans:** Insertion anomaly, Update anomaly, and Deletion anomaly.",
+      "tutorFull": "### SPPU 8-Mark Exam Answer: Database Management Systems (DBMS)\n\n#### 1. Standard Definition (1–2 Marks)\n**Normalization** is the systematic process of decomposing relational database tables to eliminate **data redundancy** and prevent **insertion, update, and deletion anomalies** using Functional Dependencies (`X -> Y`).\n\n#### 2. Technical Architecture & Working (3 Marks)\n- **1NF (First Normal Form):** Every attribute holds only **atomic (indivisible)** values with no repeating groups.\n- **2NF (Second Normal Form):** Must be in `1NF` and contain **no Partial Functional Dependency** (no non-prime attribute depends on a proper subset of a composite key).\n- **3NF (Third Normal Form):** Must be in `2NF` and contain **no Transitive Dependency** (`A -> B` and `B -> C` where `B` is non-prime).\n- **BCNF (Boyce-Codd Normal Form):** For every non-trivial dependency `X -> Y`, `X` must be a **Superkey**.\n\n#### 3. Decomposition Example (Student-Course Schema)\n```sql\n-- Unnormalized: Student(PRN, Name, CourseID, CourseName, Instructor)\n-- Decomposed into 3NF / BCNF:\nCREATE TABLE Student (PRN VARCHAR(12) PRIMARY KEY, Name VARCHAR(80));\nCREATE TABLE Course  (CourseID VARCHAR(10) PRIMARY KEY, CourseName VARCHAR(80), Instructor VARCHAR(60));\nCREATE TABLE Enrolls (PRN VARCHAR(12), CourseID VARCHAR(10), PRIMARY KEY (PRN, CourseID));\n```\n\n#### 4. Key Comparison Table (2 Marks)\n| Normal Form | Condition Removed | Mathematical Rule |\n| --- | --- | --- |\n| 1NF | Multi-valued / nested attributes | Atomic domain values only |\n| 2NF | Partial dependency | Non-prime depends on full Candidate Key |\n| 3NF | Transitive dependency | LHS is Superkey OR RHS is Prime attribute |\n| BCNF | Overlapping candidate key anomalies | LHS X must ALWAYS be a Superkey |\n\n#### 5. Real-World Application & Viva Tip\n- **Application:** University ERP databases separate `Students`, `Subjects`, and `Marks` into BCNF relations so renaming a subject updates just one row without anomaly.\n- **Viva Q:** *Every BCNF table is in 3NF, but is every 3NF table in BCNF?* → No. A 3NF table fails BCNF if a non-superkey determines a prime attribute.",
+      "tutorConcise": "### Quick SPPU Exam Answer (Database Management Systems (DBMS))\n\n#### 1. Definition\n**Normalization** is the systematic process of decomposing relational database tables to eliminate **data redundancy** and prevent **insertion, update, and deletion anomalies** using Functional Dependencies (`X -> Y`).\n\n#### 2. Key Technical Points\n- **1NF (First Normal Form):** Every attribute holds only **atomic (indivisible)** values with no repeating groups.\n- **2NF (Second Normal Form):** Must be in `1NF` and contain **no Partial Functional Dependency** (no non-prime attribute depends on a proper subset of a composite key).\n- **3NF (Third Normal Form):** Must be in `2NF` and contain **no Transitive Dependency** (`A -> B` and `B -> C` where `B` is non-prime).\n\n#### 3. Quick Formula / Code\n```sql\n-- Unnormalized: Student(PRN, Name, CourseID, CourseName, Instructor)\n-- Decomposed into 3NF / BCNF:\nCREATE TABLE Student (PRN VARCHAR(12) PRIMARY KEY, Name VARCHAR(80));\nCREATE TABLE Course  (CourseID VARCHAR(10) PRIMARY KEY, CourseName VARCHAR(80), Instructor VARCHAR(60));\nCREATE TABLE Enrolls (PRN VARCHAR(12), CourseID VARCHAR(10), PRIMARY KEY (PRN, CourseID));\n```\n\n> **Examiner Tip:** Include a neat labeled block diagram and 1 real-world example to secure full 4/4 marks."
+    },
+    {
+      "match": "thermodynamics|sfee|first law|second law|rankine",
+      "subject": "Thermodynamics (Mechanical)",
+      "definition": "The **First Law of Thermodynamics** states that energy is conserved (`δQ = dE + δW`), while the **Steady Flow Energy Equation (SFEE)** applies energy conservation to open control volumes such as steam nozzles, turbines, and compressors.",
+      "workingPoints": [
+        "**Open System Control Volume:** Mass crosses system boundaries at steady rate `ṁ` (`kg/s`) with constant fluid properties at any fixed point.",
+        "**Total Energy Entering = Total Energy Leaving:** Sums flow work (`PV`), internal energy (`u`), kinetic energy (`V²/2`), potential energy (`gZ`), and heat added (`q`).",
+        "**Turbine Application:** Neglecting `ΔKE` and `ΔPE` and assuming adiabatic flow (`q = 0`), shaft work output simplifies to `w_T = h₁ - h₂`.",
+        "**Nozzle Application:** With `w = 0` and `q = 0`, exit velocity is `V₂ = √(2000(h₁ - h₂) + V₁²)` (with `h` in `kJ/kg`)."
+      ],
+      "codeOrFormulaTitle": "Steady Flow Energy Equation (Unit Mass Basis)",
+      "codeLang": "text",
+      "codeOrFormula": "h1 + (V1^2 / 2000) + (g * Z1 / 1000) + q = h2 + (V2^2 / 2000) + (g * Z2 / 1000) + w\nwhere:\n  h = u + P*v  (Specific Enthalpy in kJ/kg)\n  V = Velocity (m/s),  Z = Elevation (m)\n  q = Heat transfer (kJ/kg),  w = Shaft work (kJ/kg)",
+      "comparisonHeaders": [
+        "Device",
+        "Assumptions Made",
+        "Simplified SFEE Result"
+      ],
+      "comparisonRows": [
+        [
+          "Steam Nozzle",
+          "q = 0, w = 0, ΔPE = 0",
+          "V₂ = √(2000·(h₁ - h₂) + V₁²)"
+        ],
+        [
+          "Steam Turbine",
+          "q = 0, ΔKE ≈ 0, ΔPE = 0",
+          "w_T = h₁ - h₂ (Positive work out)"
+        ],
+        [
+          "Compressor",
+          "q = 0, ΔKE ≈ 0, ΔPE = 0",
+          "w_C = -(h₂ - h₁) (Work input)"
+        ],
+        [
+          "Boiler / Condenser",
+          "w = 0, ΔKE ≈ 0, ΔPE = 0",
+          "q = h₂ - h₁"
+        ]
+      ],
+      "advantages": [
+        "Unified analytical framework for turbines, boilers, compressors, heat exchangers, and nozzles.",
+        "Uses tabulated enthalpy `h` directly from Steam Tables & Mollier Charts."
+      ],
+      "disadvantages": [
+        "Steady-flow assumptions do not directly hold during transient startup/shutdown without accumulation terms."
+      ],
+      "realWorldExample": "Thermal power plants apply SFEE across boiler, turbine, condenser, and feed pump stages to compute Rankine cycle efficiency.",
+      "vivaQuestions": [
+        {
+          "q": "Why is `2000` in the denominator of `V² / 2000`?",
+          "a": "To convert kinetic energy from J/kg (`m²/s²`) into `kJ/kg` to match enthalpy `h`."
+        },
+        {
+          "q": "What is enthalpy?",
+          "a": "Enthalpy `h = u + Pv` represents internal energy plus flow work required to push fluid across a boundary."
+        }
+      ],
+      "notesTemplate": "# SPPU Topper Notes: ZZTOPICZZ\n**Subject:** Thermodynamics (Mechanical) | **Target Score:** 8 Marks (In-Sem / End-Sem Ready)\n\n### 1. Standard Definition (1–2 Marks)\nThe **First Law of Thermodynamics** states that energy is conserved (`δQ = dE + δW`), while the **Steady Flow Energy Equation (SFEE)** applies energy conservation to open control volumes such as steam nozzles, turbines, and compressors.\n\n### 2. Core Architecture & Working Principle (3 Marks)\n- **Open System Control Volume:** Mass crosses system boundaries at steady rate `ṁ` (`kg/s`) with constant fluid properties at any fixed point.\n- **Total Energy Entering = Total Energy Leaving:** Sums flow work (`PV`), internal energy (`u`), kinetic energy (`V²/2`), potential energy (`gZ`), and heat added (`q`).\n- **Turbine Application:** Neglecting `ΔKE` and `ΔPE` and assuming adiabatic flow (`q = 0`), shaft work output simplifies to `w_T = h₁ - h₂`.\n- **Nozzle Application:** With `w = 0` and `q = 0`, exit velocity is `V₂ = √(2000(h₁ - h₂) + V₁²)` (with `h` in `kJ/kg`).\n\n### 3. Steady Flow Energy Equation (Unit Mass Basis)\n```text\nh1 + (V1^2 / 2000) + (g * Z1 / 1000) + q = h2 + (V2^2 / 2000) + (g * Z2 / 1000) + w\nwhere:\n  h = u + P*v  (Specific Enthalpy in kJ/kg)\n  V = Velocity (m/s),  Z = Elevation (m)\n  q = Heat transfer (kJ/kg),  w = Shaft work (kJ/kg)\n```\n\n### 4. Comparative Analysis Table\n| Device | Assumptions Made | Simplified SFEE Result |\n| --- | --- | --- |\n| Steam Nozzle | q = 0, w = 0, ΔPE = 0 | V₂ = √(2000·(h₁ - h₂) + V₁²) |\n| Steam Turbine | q = 0, ΔKE ≈ 0, ΔPE = 0 | w_T = h₁ - h₂ (Positive work out) |\n| Compressor | q = 0, ΔKE ≈ 0, ΔPE = 0 | w_C = -(h₂ - h₁) (Work input) |\n| Boiler / Condenser | w = 0, ΔKE ≈ 0, ΔPE = 0 | q = h₂ - h₁ |\n\n### 5. Advantages & Limitations\n**Key Advantages:**\n- Unified analytical framework for turbines, boilers, compressors, heat exchangers, and nozzles.\n- Uses tabulated enthalpy `h` directly from Steam Tables & Mollier Charts.\n\n**Limitations / Constraints:**\n- Steady-flow assumptions do not directly hold during transient startup/shutdown without accumulation terms.\n\n### 6. Real-World Engineering Application\nThermal power plants apply SFEE across boiler, turbine, condenser, and feed pump stages to compute Rankine cycle efficiency.\n\n### 7. Examiner Marking Blueprint (How to Score 8/8)\n1. **Definition (1.5 Marks):** Open with exact standard IEEE/textbook terminology.\n2. **Labeled Block Diagram (2.5 Marks):** Reproduce the diagram above neatly with arrows and state/port names.\n3. **Working & Code/Formula (2.5 Marks):** Include the 4 numbered steps + exact formula/code block.\n4. **Comparison Table & Example (1.5 Marks):** Add the comparative table for top examiner marks.\n\n> **Exam Tip:** Draw the labeled diagram first on the right half of the answer sheet before explaining each block below it.\n\n### 8. Frequently Asked Viva Questions (With Model Answers)\n- **Q1: Why is `2000` in the denominator of `V² / 2000`?**\n  **Ans:** To convert kinetic energy from J/kg (`m²/s²`) into `kJ/kg` to match enthalpy `h`.\n- **Q2: What is enthalpy?**\n  **Ans:** Enthalpy `h = u + Pv` represents internal energy plus flow work required to push fluid across a boundary.",
+      "tutorFull": "### SPPU 8-Mark Exam Answer: Thermodynamics (Mechanical)\n\n#### 1. Standard Definition (1–2 Marks)\nThe **First Law of Thermodynamics** states that energy is conserved (`δQ = dE + δW`), while the **Steady Flow Energy Equation (SFEE)** applies energy conservation to open control volumes such as steam nozzles, turbines, and compressors.\n\n#### 2. Technical Architecture & Working (3 Marks)\n- **Open System Control Volume:** Mass crosses system boundaries at steady rate `ṁ` (`kg/s`) with constant fluid properties at any fixed point.\n- **Total Energy Entering = Total Energy Leaving:** Sums flow work (`PV`), internal energy (`u`), kinetic energy (`V²/2`), potential energy (`gZ`), and heat added (`q`).\n- **Turbine Application:** Neglecting `ΔKE` and `ΔPE` and assuming adiabatic flow (`q = 0`), shaft work output simplifies to `w_T = h₁ - h₂`.\n- **Nozzle Application:** With `w = 0` and `q = 0`, exit velocity is `V₂ = √(2000(h₁ - h₂) + V₁²)` (with `h` in `kJ/kg`).\n\n#### 3. Steady Flow Energy Equation (Unit Mass Basis)\n```text\nh1 + (V1^2 / 2000) + (g * Z1 / 1000) + q = h2 + (V2^2 / 2000) + (g * Z2 / 1000) + w\nwhere:\n  h = u + P*v  (Specific Enthalpy in kJ/kg)\n  V = Velocity (m/s),  Z = Elevation (m)\n  q = Heat transfer (kJ/kg),  w = Shaft work (kJ/kg)\n```\n\n#### 4. Key Comparison Table (2 Marks)\n| Device | Assumptions Made | Simplified SFEE Result |\n| --- | --- | --- |\n| Steam Nozzle | q = 0, w = 0, ΔPE = 0 | V₂ = √(2000·(h₁ - h₂) + V₁²) |\n| Steam Turbine | q = 0, ΔKE ≈ 0, ΔPE = 0 | w_T = h₁ - h₂ (Positive work out) |\n| Compressor | q = 0, ΔKE ≈ 0, ΔPE = 0 | w_C = -(h₂ - h₁) (Work input) |\n| Boiler / Condenser | w = 0, ΔKE ≈ 0, ΔPE = 0 | q = h₂ - h₁ |\n\n#### 5. Real-World Application & Viva Tip\n- **Application:** Thermal power plants apply SFEE across boiler, turbine, condenser, and feed pump stages to compute Rankine cycle efficiency.\n- **Viva Q:** *Why is `2000` in the denominator of `V² / 2000`?* → To convert kinetic energy from J/kg (`m²/s²`) into `kJ/kg` to match enthalpy `h`.",
+      "tutorConcise": "### Quick SPPU Exam Answer (Thermodynamics (Mechanical))\n\n#### 1. Definition\nThe **First Law of Thermodynamics** states that energy is conserved (`δQ = dE + δW`), while the **Steady Flow Energy Equation (SFEE)** applies energy conservation to open control volumes such as steam nozzles, turbines, and compressors.\n\n#### 2. Key Technical Points\n- **Open System Control Volume:** Mass crosses system boundaries at steady rate `ṁ` (`kg/s`) with constant fluid properties at any fixed point.\n- **Total Energy Entering = Total Energy Leaving:** Sums flow work (`PV`), internal energy (`u`), kinetic energy (`V²/2`), potential energy (`gZ`), and heat added (`q`).\n- **Turbine Application:** Neglecting `ΔKE` and `ΔPE` and assuming adiabatic flow (`q = 0`), shaft work output simplifies to `w_T = h₁ - h₂`.\n\n#### 3. Quick Formula / Code\n```text\nh1 + (V1^2 / 2000) + (g * Z1 / 1000) + q = h2 + (V2^2 / 2000) + (g * Z2 / 1000) + w\nwhere:\n  h = u + P*v  (Specific Enthalpy in kJ/kg)\n  V = Velocity (m/s),  Z = Elevation (m)\n  q = Heat transfer (kJ/kg),  w = Shaft work (kJ/kg)\n```\n\n> **Examiner Tip:** Include a neat labeled block diagram and 1 real-world example to secure full 4/4 marks."
+    },
+    {
+      "match": "pcm|sampling|delta modulation|nyquist",
+      "subject": "Digital Communication (E&TC)",
+      "definition": "**Pulse Code Modulation (PCM)** converts a continuous analog signal `x(t)` into a noise-immune binary bitstream through three core operations: **Sampling**, **Quantization**, and **Binary Encoding**.",
+      "workingPoints": [
+        "**1. Anti-Aliasing LPF & Sampling:** Filters frequencies above `f_m` and samples at Nyquist rate `f_s ≥ 2f_m` to avoid aliasing.",
+        "**2. Uniform / Non-Uniform Quantization:** Maps continuous sample amplitudes to `L = 2ⁿ` discrete levels; introduces quantization noise `N_q = Δ² / 12`.",
+        "**3. Binary Encoding:** Converts each quantized level into an `n`-bit binary word (`Bit Rate R_b = n · f_s`).",
+        "**4. Regenerative Repeaters:** Reconstruct clean binary pulses along noisy channels, eliminating noise accumulation."
+      ],
+      "codeOrFormulaTitle": "Key PCM & Nyquist Equations",
+      "codeLang": "text",
+      "codeOrFormula": "Nyquist Sampling Rate:   f_s >= 2 * f_m   (Ts <= 1 / 2f_m)\nQuantization Levels:     L = 2^n\nStep Size (Delta):       Delta = (V_max - V_min) / L\nSignal-to-Quant-Noise:   SQNR_dB = 1.76 + 6.02 * n   (for full-scale sine wave)\nBit Rate & Min BW:       R_b = n * f_s bps,   BW_min = R_b / 2 = (n * f_s) / 2 Hz",
+      "comparisonHeaders": [
+        "Parameter",
+        "PCM",
+        "Delta Modulation (DM)"
+      ],
+      "comparisonRows": [
+        [
+          "Bits per Sample",
+          "`n` bits (4, 8, or 16 bits)",
+          "Only `1` bit per sample"
+        ],
+        [
+          "Transmission Bandwidth",
+          "High (`n · f_s / 2`)",
+          "Lower than PCM"
+        ],
+        [
+          "Distortion Types",
+          "Quantization Noise",
+          "Slope Overload & Granular Noise"
+        ],
+        [
+          "Hardware Complexity",
+          "Higher (ADC + Encoder)",
+          "Simple (1-bit comparator + integrator)"
+        ]
+      ],
+      "advantages": [
+        "Superior noise immunity via regenerative repeaters over long distances.",
+        "Supports digital encryption, TDM multiplexing, and error-correcting codes."
+      ],
+      "disadvantages": [
+        "Requires significantly wider channel bandwidth (`n` times PAM bandwidth)."
+      ],
+      "realWorldExample": "Digital telephony (`64 kbps` G.711 PCM at `f_s = 8 kHz`, `n = 8 bits/sample`) and studio digital audio CDs (`44.1 kHz`, `16-bit`).",
+      "vivaQuestions": [
+        {
+          "q": "What happens if `f_s < 2f_m`?",
+          "a": "Spectral overlap (**aliasing**) occurs, causing irreversible signal distortion at the receiver LPF."
+        },
+        {
+          "q": "How does companding improve PCM?",
+          "a": "Non-uniform quantization (A-law / μ-law) boosts SNR for weak voice signals without increasing bit rate."
+        }
+      ],
+      "notesTemplate": "# SPPU Topper Notes: ZZTOPICZZ\n**Subject:** Digital Communication (E&TC) | **Target Score:** 8 Marks (In-Sem / End-Sem Ready)\n\n### 1. Standard Definition (1–2 Marks)\n**Pulse Code Modulation (PCM)** converts a continuous analog signal `x(t)` into a noise-immune binary bitstream through three core operations: **Sampling**, **Quantization**, and **Binary Encoding**.\n\n### 2. Core Architecture & Working Principle (3 Marks)\n- **1. Anti-Aliasing LPF & Sampling:** Filters frequencies above `f_m` and samples at Nyquist rate `f_s ≥ 2f_m` to avoid aliasing.\n- **2. Uniform / Non-Uniform Quantization:** Maps continuous sample amplitudes to `L = 2ⁿ` discrete levels; introduces quantization noise `N_q = Δ² / 12`.\n- **3. Binary Encoding:** Converts each quantized level into an `n`-bit binary word (`Bit Rate R_b = n · f_s`).\n- **4. Regenerative Repeaters:** Reconstruct clean binary pulses along noisy channels, eliminating noise accumulation.\n\n### 3. Key PCM & Nyquist Equations\n```text\nNyquist Sampling Rate:   f_s >= 2 * f_m   (Ts <= 1 / 2f_m)\nQuantization Levels:     L = 2^n\nStep Size (Delta):       Delta = (V_max - V_min) / L\nSignal-to-Quant-Noise:   SQNR_dB = 1.76 + 6.02 * n   (for full-scale sine wave)\nBit Rate & Min BW:       R_b = n * f_s bps,   BW_min = R_b / 2 = (n * f_s) / 2 Hz\n```\n\n### 4. Comparative Analysis Table\n| Parameter | PCM | Delta Modulation (DM) |\n| --- | --- | --- |\n| Bits per Sample | `n` bits (4, 8, or 16 bits) | Only `1` bit per sample |\n| Transmission Bandwidth | High (`n · f_s / 2`) | Lower than PCM |\n| Distortion Types | Quantization Noise | Slope Overload & Granular Noise |\n| Hardware Complexity | Higher (ADC + Encoder) | Simple (1-bit comparator + integrator) |\n\n### 5. Advantages & Limitations\n**Key Advantages:**\n- Superior noise immunity via regenerative repeaters over long distances.\n- Supports digital encryption, TDM multiplexing, and error-correcting codes.\n\n**Limitations / Constraints:**\n- Requires significantly wider channel bandwidth (`n` times PAM bandwidth).\n\n### 6. Real-World Engineering Application\nDigital telephony (`64 kbps` G.711 PCM at `f_s = 8 kHz`, `n = 8 bits/sample`) and studio digital audio CDs (`44.1 kHz`, `16-bit`).\n\n### 7. Examiner Marking Blueprint (How to Score 8/8)\n1. **Definition (1.5 Marks):** Open with exact standard IEEE/textbook terminology.\n2. **Labeled Block Diagram (2.5 Marks):** Reproduce the diagram above neatly with arrows and state/port names.\n3. **Working & Code/Formula (2.5 Marks):** Include the 4 numbered steps + exact formula/code block.\n4. **Comparison Table & Example (1.5 Marks):** Add the comparative table for top examiner marks.\n\n> **Exam Tip:** Draw the labeled diagram first on the right half of the answer sheet before explaining each block below it.\n\n### 8. Frequently Asked Viva Questions (With Model Answers)\n- **Q1: What happens if `f_s < 2f_m`?**\n  **Ans:** Spectral overlap (**aliasing**) occurs, causing irreversible signal distortion at the receiver LPF.\n- **Q2: How does companding improve PCM?**\n  **Ans:** Non-uniform quantization (A-law / μ-law) boosts SNR for weak voice signals without increasing bit rate.",
+      "tutorFull": "### SPPU 8-Mark Exam Answer: Digital Communication (E&TC)\n\n#### 1. Standard Definition (1–2 Marks)\n**Pulse Code Modulation (PCM)** converts a continuous analog signal `x(t)` into a noise-immune binary bitstream through three core operations: **Sampling**, **Quantization**, and **Binary Encoding**.\n\n#### 2. Technical Architecture & Working (3 Marks)\n- **1. Anti-Aliasing LPF & Sampling:** Filters frequencies above `f_m` and samples at Nyquist rate `f_s ≥ 2f_m` to avoid aliasing.\n- **2. Uniform / Non-Uniform Quantization:** Maps continuous sample amplitudes to `L = 2ⁿ` discrete levels; introduces quantization noise `N_q = Δ² / 12`.\n- **3. Binary Encoding:** Converts each quantized level into an `n`-bit binary word (`Bit Rate R_b = n · f_s`).\n- **4. Regenerative Repeaters:** Reconstruct clean binary pulses along noisy channels, eliminating noise accumulation.\n\n#### 3. Key PCM & Nyquist Equations\n```text\nNyquist Sampling Rate:   f_s >= 2 * f_m   (Ts <= 1 / 2f_m)\nQuantization Levels:     L = 2^n\nStep Size (Delta):       Delta = (V_max - V_min) / L\nSignal-to-Quant-Noise:   SQNR_dB = 1.76 + 6.02 * n   (for full-scale sine wave)\nBit Rate & Min BW:       R_b = n * f_s bps,   BW_min = R_b / 2 = (n * f_s) / 2 Hz\n```\n\n#### 4. Key Comparison Table (2 Marks)\n| Parameter | PCM | Delta Modulation (DM) |\n| --- | --- | --- |\n| Bits per Sample | `n` bits (4, 8, or 16 bits) | Only `1` bit per sample |\n| Transmission Bandwidth | High (`n · f_s / 2`) | Lower than PCM |\n| Distortion Types | Quantization Noise | Slope Overload & Granular Noise |\n| Hardware Complexity | Higher (ADC + Encoder) | Simple (1-bit comparator + integrator) |\n\n#### 5. Real-World Application & Viva Tip\n- **Application:** Digital telephony (`64 kbps` G.711 PCM at `f_s = 8 kHz`, `n = 8 bits/sample`) and studio digital audio CDs (`44.1 kHz`, `16-bit`).\n- **Viva Q:** *What happens if `f_s < 2f_m`?* → Spectral overlap (**aliasing**) occurs, causing irreversible signal distortion at the receiver LPF.",
+      "tutorConcise": "### Quick SPPU Exam Answer (Digital Communication (E&TC))\n\n#### 1. Definition\n**Pulse Code Modulation (PCM)** converts a continuous analog signal `x(t)` into a noise-immune binary bitstream through three core operations: **Sampling**, **Quantization**, and **Binary Encoding**.\n\n#### 2. Key Technical Points\n- **1. Anti-Aliasing LPF & Sampling:** Filters frequencies above `f_m` and samples at Nyquist rate `f_s ≥ 2f_m` to avoid aliasing.\n- **2. Uniform / Non-Uniform Quantization:** Maps continuous sample amplitudes to `L = 2ⁿ` discrete levels; introduces quantization noise `N_q = Δ² / 12`.\n- **3. Binary Encoding:** Converts each quantized level into an `n`-bit binary word (`Bit Rate R_b = n · f_s`).\n\n#### 3. Quick Formula / Code\n```text\nNyquist Sampling Rate:   f_s >= 2 * f_m   (Ts <= 1 / 2f_m)\nQuantization Levels:     L = 2^n\nStep Size (Delta):       Delta = (V_max - V_min) / L\nSignal-to-Quant-Noise:   SQNR_dB = 1.76 + 6.02 * n   (for full-scale sine wave)\nBit Rate & Min BW:       R_b = n * f_s bps,   BW_min = R_b / 2 = (n * f_s) / 2 Hz\n```\n\n> **Examiner Tip:** Include a neat labeled block diagram and 1 real-world example to secure full 4/4 marks."
+    },
+    {
+      "match": "a\\*|astar|heuristic|minimax|alpha beta",
+      "subject": "Artificial Intelligence",
+      "definition": "**A* Search Algorithm** is a best-first informed search strategy that guarantees an **optimal, complete shortest path** by minimizing the evaluation function `f(n) = g(n) + h(n)`.",
+      "workingPoints": [
+        "**`g(n)` (Actual Path Cost):** Exact accumulated cost from the start node `s` to current node `n`.",
+        "**`h(n)` (Heuristic Estimate):** Estimated cost from `n` to the goal node (must be **admissible**: `h(n) ≤ h*(n)`).",
+        "**OPEN List (Priority Queue):** Holds discovered frontier nodes ordered by lowest `f(n)`.",
+        "**CLOSED Set:** Tracks already-expanded nodes to avoid redundant cycles and re-expansions."
+      ],
+      "codeOrFormulaTitle": "A* Evaluation Function & Optimality Conditions",
+      "codeLang": "text",
+      "codeOrFormula": "f(n) = g(n) + h(n)\n\nAdmissibility:  0 <= h(n) <= h*(n)   (Never overestimates true remaining cost)\nConsistency:    h(n) <= c(n, n') + h(n')  (Triangle inequality; implies admissibility)",
+      "comparisonHeaders": [
+        "Algorithm",
+        "Evaluation Function",
+        "Optimality",
+        "Time Complexity"
+      ],
+      "comparisonRows": [
+        [
+          "Greedy Best-First",
+          "`f(n) = h(n)`",
+          "Not optimal",
+          "O(b^m)"
+        ],
+        [
+          "Uniform Cost (Dijkstra)",
+          "`f(n) = g(n)`",
+          "Optimal",
+          "O(b^(1 + C*/ε))"
+        ],
+        [
+          "A* Search",
+          "`f(n) = g(n) + h(n)`",
+          "Optimal (if h admissible)",
+          "Exponential in worst case, much pruned"
+        ]
+      ],
+      "advantages": [
+        "Finds the optimal minimum-cost path while expanding far fewer nodes than Dijkstra/BFS.",
+        "Flexible domain heuristics (Manhattan, Euclidean distances)."
+      ],
+      "disadvantages": [
+        "High space complexity `O(b^d)` since all generated frontier nodes remain in memory (`OPEN` + `CLOSED`)."
+      ],
+      "realWorldExample": "GPS navigation route planners (Google Maps), autonomous robotics pathfinding, and game AI NPC movement.",
+      "vivaQuestions": [
+        {
+          "q": "What happens if `h(n) = 0` for all nodes in A*?",
+          "a": "A* behaves identically to Uniform Cost Search (Dijkstra's algorithm)."
+        },
+        {
+          "q": "What happens if `h(n)` overestimates `h*(n)`?",
+          "a": "A* loses optimality and may return a suboptimal path faster."
+        }
+      ],
+      "notesTemplate": "# SPPU Topper Notes: ZZTOPICZZ\n**Subject:** Artificial Intelligence | **Target Score:** 8 Marks (In-Sem / End-Sem Ready)\n\n### 1. Standard Definition (1–2 Marks)\n**A* Search Algorithm** is a best-first informed search strategy that guarantees an **optimal, complete shortest path** by minimizing the evaluation function `f(n) = g(n) + h(n)`.\n\n### 2. Core Architecture & Working Principle (3 Marks)\n- **`g(n)` (Actual Path Cost):** Exact accumulated cost from the start node `s` to current node `n`.\n- **`h(n)` (Heuristic Estimate):** Estimated cost from `n` to the goal node (must be **admissible**: `h(n) ≤ h*(n)`).\n- **OPEN List (Priority Queue):** Holds discovered frontier nodes ordered by lowest `f(n)`.\n- **CLOSED Set:** Tracks already-expanded nodes to avoid redundant cycles and re-expansions.\n\n### 3. A* Evaluation Function & Optimality Conditions\n```text\nf(n) = g(n) + h(n)\n\nAdmissibility:  0 <= h(n) <= h*(n)   (Never overestimates true remaining cost)\nConsistency:    h(n) <= c(n, n') + h(n')  (Triangle inequality; implies admissibility)\n```\n\n### 4. Comparative Analysis Table\n| Algorithm | Evaluation Function | Optimality | Time Complexity |\n| --- | --- | --- | --- |\n| Greedy Best-First | `f(n) = h(n)` | Not optimal | O(b^m) |\n| Uniform Cost (Dijkstra) | `f(n) = g(n)` | Optimal | O(b^(1 + C*/ε)) |\n| A* Search | `f(n) = g(n) + h(n)` | Optimal (if h admissible) | Exponential in worst case, much pruned |\n\n### 5. Advantages & Limitations\n**Key Advantages:**\n- Finds the optimal minimum-cost path while expanding far fewer nodes than Dijkstra/BFS.\n- Flexible domain heuristics (Manhattan, Euclidean distances).\n\n**Limitations / Constraints:**\n- High space complexity `O(b^d)` since all generated frontier nodes remain in memory (`OPEN` + `CLOSED`).\n\n### 6. Real-World Engineering Application\nGPS navigation route planners (Google Maps), autonomous robotics pathfinding, and game AI NPC movement.\n\n### 7. Examiner Marking Blueprint (How to Score 8/8)\n1. **Definition (1.5 Marks):** Open with exact standard IEEE/textbook terminology.\n2. **Labeled Block Diagram (2.5 Marks):** Reproduce the diagram above neatly with arrows and state/port names.\n3. **Working & Code/Formula (2.5 Marks):** Include the 4 numbered steps + exact formula/code block.\n4. **Comparison Table & Example (1.5 Marks):** Add the comparative table for top examiner marks.\n\n> **Exam Tip:** Draw the labeled diagram first on the right half of the answer sheet before explaining each block below it.\n\n### 8. Frequently Asked Viva Questions (With Model Answers)\n- **Q1: What happens if `h(n) = 0` for all nodes in A*?**\n  **Ans:** A* behaves identically to Uniform Cost Search (Dijkstra's algorithm).\n- **Q2: What happens if `h(n)` overestimates `h*(n)`?**\n  **Ans:** A* loses optimality and may return a suboptimal path faster.",
+      "tutorFull": "### SPPU 8-Mark Exam Answer: Artificial Intelligence\n\n#### 1. Standard Definition (1–2 Marks)\n**A* Search Algorithm** is a best-first informed search strategy that guarantees an **optimal, complete shortest path** by minimizing the evaluation function `f(n) = g(n) + h(n)`.\n\n#### 2. Technical Architecture & Working (3 Marks)\n- **`g(n)` (Actual Path Cost):** Exact accumulated cost from the start node `s` to current node `n`.\n- **`h(n)` (Heuristic Estimate):** Estimated cost from `n` to the goal node (must be **admissible**: `h(n) ≤ h*(n)`).\n- **OPEN List (Priority Queue):** Holds discovered frontier nodes ordered by lowest `f(n)`.\n- **CLOSED Set:** Tracks already-expanded nodes to avoid redundant cycles and re-expansions.\n\n#### 3. A* Evaluation Function & Optimality Conditions\n```text\nf(n) = g(n) + h(n)\n\nAdmissibility:  0 <= h(n) <= h*(n)   (Never overestimates true remaining cost)\nConsistency:    h(n) <= c(n, n') + h(n')  (Triangle inequality; implies admissibility)\n```\n\n#### 4. Key Comparison Table (2 Marks)\n| Algorithm | Evaluation Function | Optimality | Time Complexity |\n| --- | --- | --- | --- |\n| Greedy Best-First | `f(n) = h(n)` | Not optimal | O(b^m) |\n| Uniform Cost (Dijkstra) | `f(n) = g(n)` | Optimal | O(b^(1 + C*/ε)) |\n| A* Search | `f(n) = g(n) + h(n)` | Optimal (if h admissible) | Exponential in worst case, much pruned |\n\n#### 5. Real-World Application & Viva Tip\n- **Application:** GPS navigation route planners (Google Maps), autonomous robotics pathfinding, and game AI NPC movement.\n- **Viva Q:** *What happens if `h(n) = 0` for all nodes in A*?* → A* behaves identically to Uniform Cost Search (Dijkstra's algorithm).",
+      "tutorConcise": "### Quick SPPU Exam Answer (Artificial Intelligence)\n\n#### 1. Definition\n**A* Search Algorithm** is a best-first informed search strategy that guarantees an **optimal, complete shortest path** by minimizing the evaluation function `f(n) = g(n) + h(n)`.\n\n#### 2. Key Technical Points\n- **`g(n)` (Actual Path Cost):** Exact accumulated cost from the start node `s` to current node `n`.\n- **`h(n)` (Heuristic Estimate):** Estimated cost from `n` to the goal node (must be **admissible**: `h(n) ≤ h*(n)`).\n- **OPEN List (Priority Queue):** Holds discovered frontier nodes ordered by lowest `f(n)`.\n\n#### 3. Quick Formula / Code\n```text\nf(n) = g(n) + h(n)\n\nAdmissibility:  0 <= h(n) <= h*(n)   (Never overestimates true remaining cost)\nConsistency:    h(n) <= c(n, n') + h(n')  (Triangle inequality; implies admissibility)\n```\n\n> **Examiner Tip:** Include a neat labeled block diagram and 1 real-world example to secure full 4/4 marks."
+    }
+  ],
+  "diagrams": [
+    {
+      "match": "servlet|doget|dopost|jsp",
+      "diagram": {
+        "title": "Java Servlet Life Cycle & Container Flow",
+        "layout": "flowchart",
+        "caption": "SPPU Exam Diagram: Servlet Container calls init(), service(), and destroy() with HTTP Request/Response flow.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Client Browser",
+            "sublabel": "HTTP GET / POST",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "Web Container",
+            "sublabel": "Tomcat / Load & Instantiate",
+            "tier": "control"
+          },
+          {
+            "id": "n3",
+            "label": "init(ServletConfig)",
+            "sublabel": "Called Once at Startup",
+            "tier": "process"
+          },
+          {
+            "id": "n4",
+            "label": "service(req, res)",
+            "sublabel": "Dispatches doGet / doPost",
+            "tier": "process"
+          },
+          {
+            "id": "n5",
+            "label": "destroy()",
+            "sublabel": "Cleanup & GC on Shutdown",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "HTTP Req"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "1. Initialize"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "2. Ready Pool"
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "label": "HTML/JSON Resp",
+            "dashed": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "3. Unload"
+          }
+        ]
+      }
+    },
+    {
+      "match": "ajax|xmlhttprequest|xhr",
+      "diagram": {
+        "title": "AJAX Asynchronous Request-Response Architecture",
+        "layout": "architecture",
+        "caption": "SPPU Exam Diagram: XMLHttpRequest decouples browser UI updates from blocking server round-trips.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Browser DOM / UI",
+            "sublabel": "User Event (onclick / input)",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "JavaScript + XHR",
+            "sublabel": "readyState 0 → 4 Engine",
+            "tier": "control"
+          },
+          {
+            "id": "n3",
+            "label": "Web Server / API",
+            "sublabel": "Servlet / PHP / NodeJS",
+            "tier": "process"
+          },
+          {
+            "id": "n4",
+            "label": "Partial DOM Update",
+            "sublabel": "JSON / XML Callback Render",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "JS Call"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Async HTTP Req"
+          },
+          {
+            "from": "n3",
+            "to": "n2",
+            "label": "JSON / XML (200 OK)",
+            "dashed": true
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "label": "Update Section Only"
+          }
+        ]
+      }
+    },
+    {
+      "match": "mvc|struts",
+      "diagram": {
+        "title": "MVC & Struts 2 Framework Request Flow",
+        "layout": "architecture",
+        "caption": "SPPU Exam Diagram: FilterDispatcher routes requests through Interceptors, Action, ValueStack, and View.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Client Request",
+            "sublabel": "Browser HTTP Action",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "FilterDispatcher",
+            "sublabel": "Front Controller",
+            "tier": "control"
+          },
+          {
+            "id": "n3",
+            "label": "Interceptors Stack",
+            "sublabel": "Validation, Auth, Logging",
+            "tier": "process"
+          },
+          {
+            "id": "n4",
+            "label": "Action + Model",
+            "sublabel": "Business Logic & DB",
+            "tier": "storage"
+          },
+          {
+            "id": "n5",
+            "label": "JSP / View Result",
+            "sublabel": "OGNL ValueStack Render",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "HTTP"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Invoke"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "execute()"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "SUCCESS / ERROR"
+          },
+          {
+            "from": "n5",
+            "to": "n1",
+            "label": "HTML Response",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    {
+      "match": "normaliz|1nf|2nf|3nf|bcnf",
+      "diagram": {
+        "title": "Database Normalization Progression (1NF → BCNF)",
+        "layout": "layers",
+        "caption": "SPPU Exam Diagram: Progressive elimination of redundancy, partial, and transitive dependencies.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Unnormalized Form (UNF)",
+            "sublabel": "Repeating groups & multi-valued attributes",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "First Normal Form (1NF)",
+            "sublabel": "Atomic values only, unique primary key",
+            "tier": "process"
+          },
+          {
+            "id": "n3",
+            "label": "Second Normal Form (2NF)",
+            "sublabel": "1NF + No Partial Functional Dependency",
+            "tier": "process"
+          },
+          {
+            "id": "n4",
+            "label": "Third Normal Form (3NF)",
+            "sublabel": "2NF + No Transitive Dependency (A → B → C)",
+            "tier": "storage"
+          },
+          {
+            "id": "n5",
+            "label": "Boyce-Codd Normal Form (BCNF)",
+            "sublabel": "Every determinant X → Y has X as Superkey",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "Remove Repeating Groups"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Remove Partial Dependency"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Remove Transitive Dependency"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "Enforce Superkey Determinant"
+          }
+        ]
+      }
+    },
+    {
+      "match": "acid|transaction|concurrency|2pl|deadlock",
+      "diagram": {
+        "title": "DBMS Transaction State Transition Diagram",
+        "layout": "cycle",
+        "caption": "SPPU Exam Diagram: Standard 5-state transaction lifecycle ensuring ACID durability & rollback safety.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Active State",
+            "sublabel": "Read / Write Ops Executing",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "Partially Committed",
+            "sublabel": "Final Statement Executed",
+            "tier": "control"
+          },
+          {
+            "id": "n3",
+            "label": "Committed",
+            "sublabel": "Changes Flushed to Disk",
+            "tier": "output"
+          },
+          {
+            "id": "n4",
+            "label": "Failed State",
+            "sublabel": "Hardware / Logic Fault",
+            "tier": "storage"
+          },
+          {
+            "id": "n5",
+            "label": "Aborted",
+            "sublabel": "Rollback & Restore Log",
+            "tier": "process"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "End Read/Write"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Commit Log"
+          },
+          {
+            "from": "n1",
+            "to": "n4",
+            "label": "Error",
+            "dashed": true
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "label": "Crash",
+            "dashed": true
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "Rollback"
+          }
+        ]
+      }
+    },
+    {
+      "match": "osi|tcp\\/ip|network model",
+      "diagram": {
+        "title": "OSI 7-Layer Reference Model & Data Encapsulation",
+        "layout": "layers",
+        "caption": "SPPU Exam Diagram: Top-down encapsulation from Application Data down to Physical Bits.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "7. Application • 6. Presentation • 5. Session",
+            "sublabel": "Data (HTTP, FTP, DNS, SSL/TLS)",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "4. Transport Layer",
+            "sublabel": "Segments / Datagrams (TCP, UDP, Ports)",
+            "tier": "control"
+          },
+          {
+            "id": "n3",
+            "label": "3. Network Layer",
+            "sublabel": "Packets (IPv4/IPv6, Routing, ICMP)",
+            "tier": "process"
+          },
+          {
+            "id": "n4",
+            "label": "2. Data Link Layer",
+            "sublabel": "Frames (MAC Address, CRC, Switching)",
+            "tier": "storage"
+          },
+          {
+            "id": "n5",
+            "label": "1. Physical Layer",
+            "sublabel": "Bits & Signals (Cables, Fiber, RF)",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "Add TCP/UDP Header"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Add IP Header"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Add MAC Header + FCS"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "Line Coding"
+          }
+        ]
+      }
+    },
+    {
+      "match": "a\\*|astar|heuristic|minimax|alpha beta",
+      "diagram": {
+        "title": "A* Informed Search Evaluation Loop f(n) = g(n) + h(n)",
+        "layout": "flowchart",
+        "caption": "SPPU Exam Diagram: Priority Queue (OPEN list) expands node with minimum f(n) until Goal is reached.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Start Node s",
+            "sublabel": "Push s to OPEN (g=0, f=h(s))",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "Pop Min f(n)",
+            "sublabel": "Select lowest g(n)+h(n) from OPEN",
+            "tier": "control"
+          },
+          {
+            "id": "n3",
+            "label": "Goal Check",
+            "sublabel": "Is n == Goal? Return Path",
+            "tier": "output"
+          },
+          {
+            "id": "n4",
+            "label": "Expand Successors",
+            "sublabel": "Compute g'(m) & Update Parents",
+            "tier": "process"
+          },
+          {
+            "id": "n5",
+            "label": "CLOSED Set",
+            "sublabel": "Mark n visited, loop to OPEN",
+            "tier": "storage"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "Init Queue"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Evaluate"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Not Goal"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "Update f(m)"
+          },
+          {
+            "from": "n5",
+            "to": "n2",
+            "label": "Next Best",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    {
+      "match": "mapreduce|hadoop|hdfs|spark|big data",
+      "diagram": {
+        "title": "Hadoop MapReduce Distributed Execution Pipeline",
+        "layout": "flowchart",
+        "caption": "SPPU Exam Diagram: Input Splits → Map → Shuffle & Sort → Reduce → HDFS Output.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "HDFS Input Splits",
+            "sublabel": "64MB/128MB Blocks",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "Mapper Tasks",
+            "sublabel": "map(k1, v1) → list(k2, v2)",
+            "tier": "process"
+          },
+          {
+            "id": "n3",
+            "label": "Shuffle & Sort",
+            "sublabel": "Partitioner & Key Grouping",
+            "tier": "control"
+          },
+          {
+            "id": "n4",
+            "label": "Reducer Tasks",
+            "sublabel": "reduce(k2, list(v2)) → (k3, v3)",
+            "tier": "storage"
+          },
+          {
+            "id": "n5",
+            "label": "HDFS Output",
+            "sublabel": "Replicated part-r-00000",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "RecordReader"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Intermediate Pairs"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Sorted Keys"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "Write Output"
+          }
+        ]
+      }
+    },
+    {
+      "match": "thermodynamics|sfee|rankine|carnot|entropy",
+      "diagram": {
+        "title": "Steady Flow Energy & Steam Power Cycle Block Diagram",
+        "layout": "cycle",
+        "caption": "SPPU Exam Diagram: Boiler → Turbine → Condenser → Feed Pump closed thermodynamic energy loop.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Boiler (Steam Gen)",
+            "sublabel": "Isobaric Heat Addition Q_in",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "Steam Turbine",
+            "sublabel": "Isentropic Expansion W_T",
+            "tier": "process"
+          },
+          {
+            "id": "n3",
+            "label": "Condenser",
+            "sublabel": "Isobaric Heat Rejection Q_out",
+            "tier": "storage"
+          },
+          {
+            "id": "n4",
+            "label": "Feed Water Pump",
+            "sublabel": "Isentropic Compression W_P",
+            "tier": "control"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "Superheated Steam"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Exhaust Vapor"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Saturated Liquid"
+          },
+          {
+            "from": "n4",
+            "to": "n1",
+            "label": "High-P Water"
+          }
+        ]
+      }
+    },
+    {
+      "match": "pcm|sampling|delta modulation|bpsk|qpsk",
+      "diagram": {
+        "title": "Pulse Code Modulation (PCM) Transmitter & Receiver",
+        "layout": "flowchart",
+        "caption": "SPPU Exam Diagram: Anti-Aliasing LPF → Sampler → Quantizer → Encoder → Channel → Decoder.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Analog Input x(t)",
+            "sublabel": "Bandlimited LPF (f_m)",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "Sampler",
+            "sublabel": "f_s ≥ 2·f_m (Nyquist)",
+            "tier": "control"
+          },
+          {
+            "id": "n3",
+            "label": "Quantizer",
+            "sublabel": "L = 2^n Discrete Levels",
+            "tier": "process"
+          },
+          {
+            "id": "n4",
+            "label": "Binary Encoder",
+            "sublabel": "n-bit PCM Bitstream",
+            "tier": "storage"
+          },
+          {
+            "id": "n5",
+            "label": "Regen + Decoder",
+            "sublabel": "LPF Reconstruction x̂(t)",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "LPF"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "PAM Samples"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Quantized Levels"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "Noisy Channel"
+          }
+        ]
+      }
+    },
+    {
+      "match": "8051|microcontroller|timer|interrupt",
+      "diagram": {
+        "title": "8051 Microcontroller Internal Block Architecture",
+        "layout": "architecture",
+        "caption": "SPPU Exam Diagram: 8-bit CPU, 4KB ROM, 128B RAM, Timers T0/T1, UART & 4 I/O Ports on Internal Bus.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "8-Bit CPU + ALU",
+            "sublabel": "Accumulator, B, PSW, PC, DPTR",
+            "tier": "control"
+          },
+          {
+            "id": "n2",
+            "label": "Memory Subsystem",
+            "sublabel": "4KB ROM + 128B Internal RAM",
+            "tier": "storage"
+          },
+          {
+            "id": "n3",
+            "label": "Timers & Interrupts",
+            "sublabel": "Timer 0 / Timer 1 + 5 Vectors",
+            "tier": "process"
+          },
+          {
+            "id": "n4",
+            "label": "I/O Ports & UART",
+            "sublabel": "Ports P0–P3 + TXD / RXD",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "Address/Data Bus"
+          },
+          {
+            "from": "n1",
+            "to": "n3",
+            "label": "Clock / ISR"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Control Signals"
+          },
+          {
+            "from": "n2",
+            "to": "n4",
+            "label": "SFR Bus",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    {
+      "match": "transformer|oc and sc|three phase",
+      "diagram": {
+        "title": "Single-Phase Transformer Equivalent Circuit Flow",
+        "layout": "flowchart",
+        "caption": "SPPU Exam Diagram: Primary Supply → Winding R1/X1 → Core (R0 || Xm) → Ideal N1:N2 → Load.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "AC Supply V1",
+            "sublabel": "Primary Input Voltage",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "Primary Impedance",
+            "sublabel": "R1 + jX1 Copper & Leakage",
+            "tier": "process"
+          },
+          {
+            "id": "n3",
+            "label": "Core Magnetizing Branch",
+            "sublabel": "R0 (Core Loss) || Xm (Flux Φ)",
+            "tier": "control"
+          },
+          {
+            "id": "n4",
+            "label": "Ideal Transformer",
+            "sublabel": "Turns Ratio E1/E2 = N1/N2",
+            "tier": "storage"
+          },
+          {
+            "id": "n5",
+            "label": "Secondary Load Z_L",
+            "sublabel": "R2 + jX2 Output V2, I2",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "I1"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "I0 (No-Load)"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Mutual Flux Φ"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "I2 Output"
+          }
+        ]
+      }
+    },
+    {
+      "match": "concrete|mix design|levelling|contouring|surveying",
+      "diagram": {
+        "title": "IS 10262 Concrete Mix Design / Civil Execution Procedure",
+        "layout": "flowchart",
+        "caption": "SPPU Exam Diagram: Stepwise standard procedure for target mean strength and trial mix verification.",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Target Strength f'ck",
+            "sublabel": "f'ck = fck + 1.65 × S",
+            "tier": "input"
+          },
+          {
+            "id": "n2",
+            "label": "Water-Cement Ratio",
+            "sublabel": "Select w/c from Durability Table",
+            "tier": "control"
+          },
+          {
+            "id": "n3",
+            "label": "Water & Cement Mass",
+            "sublabel": "Slump & Max Aggregate Size",
+            "tier": "process"
+          },
+          {
+            "id": "n4",
+            "label": "Coarse & Fine Agg.",
+            "sublabel": "Zone Factor & Absolute Volume",
+            "tier": "storage"
+          },
+          {
+            "id": "n5",
+            "label": "Trial Mix & Cube Test",
+            "sublabel": "7-Day & 28-Day Compression",
+            "tier": "output"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "Strength Curve"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "C = W / (w/c)"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Mix Proportion"
+          },
+          {
+            "from": "n4",
+            "to": "n5",
+            "label": "Slump & Cubes"
+          }
+        ]
+      }
+    }
+  ],
+  "topics": {
+    "web technology": [
+      "SERVLET",
+      "JSP",
+      "PHP",
+      "XML",
+      "DTD",
+      "AJAX",
+      "STRUTS",
+      "SOAP",
+      "WSDL",
+      "WEB SERVICES",
+      "MVC",
+      "NODEJS",
+      "ASP.NET",
+      "WAP",
+      "WML",
+      "RUBY",
+      "RAILS",
+      "EJB",
+      "MYSQL",
+      "SESSION TRACKING",
+      "COOKIES",
+      "URL REWRITING",
+      "INTERCEPTORS"
+    ],
+    "dbms": [
+      "NORMALIZATION",
+      "ER DIAGRAM",
+      "ACID",
+      "TRANSACTION",
+      "DEADLOCK",
+      "CONCURRENCY CONTROL",
+      "RELATIONAL ALGEBRA",
+      "SQL",
+      "INDEXING",
+      "FUNCTIONAL DEPENDENCY",
+      "BCNF",
+      "2-PHASE LOCKING",
+      "NOSQL",
+      "MONGODB",
+      "SHADOW PAGING"
+    ],
+    "dsbda": [
+      "MAPREDUCE",
+      "HADOOP",
+      "BIG DATA",
+      "DATA PREPROCESSING",
+      "PANDAS",
+      "NUMPY",
+      "DATA VISUALIZATION",
+      "MATPLOTLIB",
+      "REGRESSION",
+      "OUTLIER",
+      "DATA CLEANING",
+      "SPARK"
+    ],
+    "artificial intelligence": [
+      "A* ALGORITHM",
+      "MINIMAX",
+      "ALPHA BETA PRUNING",
+      "HEURISTIC",
+      "KNOWLEDGE REPRESENTATION",
+      "WUMPUS WORLD",
+      "EXPERT SYSTEMS",
+      "PREDICATE LOGIC",
+      "SEARCH STRATEGY",
+      "FIRST ORDER LOGIC"
+    ],
+    "computer networks": [
+      "OSI MODEL",
+      "TCP/IP",
+      "ROUTING",
+      "DISTANCE VECTOR",
+      "LINK STATE",
+      "CONGESTION CONTROL",
+      "LEAKY BUCKET",
+      "TOKEN BUCKET",
+      "DNS",
+      "DHCP",
+      "ARP",
+      "IPV4",
+      "IPV6",
+      "CRYPTOGRAPHY",
+      "RSA"
+    ],
+    "theory of computation": [
+      "DFA",
+      "NFA",
+      "REGULAR EXPRESSION",
+      "CFG",
+      "CHOMSKY NORMAL FORM",
+      "PDA",
+      "TURING MACHINE",
+      "HALTING PROBLEM",
+      "DECIDABILITY",
+      "PUMPING LEMMA"
+    ],
+    "operating systems": [
+      "PROCESS",
+      "CPU SCHEDULING",
+      "ROUND ROBIN",
+      "DEADLOCK",
+      "BANKERS ALGORITHM",
+      "SEMAPHORE",
+      "MUTEX",
+      "PAGING",
+      "SEGMENTATION",
+      "VIRTUAL MEMORY",
+      "PAGE REPLACEMENT",
+      "DISK SCHEDULING"
+    ],
+    "design and analysis of algorithms": [
+      "ASYMPTOTIC NOTATION",
+      "DIVIDE AND CONQUER",
+      "GREEDY",
+      "DYNAMIC PROGRAMMING",
+      "KNAPSACK",
+      "HUFFMAN CODING",
+      "BELLMAN FORD",
+      "DIJKSTRA",
+      "NP COMPLETE",
+      "BACKTRACKING"
+    ],
+    "digital communication": [
+      "SAMPLING THEOREM",
+      "PCM",
+      "DPCM",
+      "DELTA MODULATION",
+      "COMPANDING",
+      "BPSK",
+      "QPSK",
+      "QAM",
+      "MATCHED FILTER",
+      "INTERSYMBOL INTERFERENCE",
+      "EYE DIAGRAM",
+      "ENTROPY",
+      "HUFFMAN",
+      "CYCLIC CODES",
+      "CONVOLUTIONAL CODES"
+    ],
+    "signals and systems": [
+      "LTI SYSTEM",
+      "CONVOLUTION",
+      "FOURIER SERIES",
+      "FOURIER TRANSFORM",
+      "LAPLACE TRANSFORM",
+      "Z TRANSFORM",
+      "ROC",
+      "IMPULSE RESPONSE",
+      "SAMPLING"
+    ],
+    "microcontroller and applications": [
+      "8051",
+      "TIMERS",
+      "COUNTERS",
+      "INTERRUPTS",
+      "UART",
+      "SERIAL COMMUNICATION",
+      "ADDRESSING MODES",
+      "ADC 0808",
+      "DAC 0808",
+      "STEPPER MOTOR",
+      "LCD INTERFACING",
+      "ARM",
+      "EMBEDDED C"
+    ],
+    "thermodynamics": [
+      "ZEROTH LAW",
+      "FIRST LAW",
+      "SECOND LAW",
+      "ENTROPY",
+      "SFEE",
+      "CARNOT",
+      "RANKINE CYCLE",
+      "AVAILABILITY",
+      "IRREVERSIBILITY",
+      "PSYCHROMETRY",
+      "MOLLIER CHART",
+      "REHEAT",
+      "STEAM NOZZLE"
+    ],
+    "fluid mechanics": [
+      "BERNOULLI",
+      "CONTINUITY EQUATION",
+      "EULER EQUATION",
+      "VENTURIMETER",
+      "DARCY WEISBACH",
+      "PIPE LOSSES",
+      "BOUNDARY LAYER",
+      "LAMINAR",
+      "TURBULENT",
+      "BUOYANCY",
+      "METACENTER"
+    ],
+    "heat transfer": [
+      "CONDUCTION",
+      "FOURIER LAW",
+      "FINS",
+      "TRANSIENT CONDUCTION",
+      "CONVECTION",
+      "NUSSELT",
+      "PRANDTL",
+      "REYNOLDS",
+      "RADIATION",
+      "STEFAN BOLTZMANN",
+      "HEAT EXCHANGER",
+      "LMTD",
+      "NTU"
+    ],
+    "strength of materials": [
+      "STRESS",
+      "STRAIN",
+      "HOOKES LAW",
+      "SFD",
+      "BMD",
+      "BENDING STRESS",
+      "SHEAR STRESS",
+      "TORSION",
+      "MOHR CIRCLE",
+      "PRINCIPAL STRESS",
+      "EULER",
+      "COLUMNS"
+    ],
+    "surveying": [
+      "PRISMATIC COMPASS",
+      "LEVELLING",
+      "CONTOURING",
+      "THEODOLITE",
+      "TRAVERSING",
+      "TACHEOMETRY",
+      "CURVES",
+      "TOTAL STATION",
+      "GPS",
+      "REMOTE SENSING",
+      "PLANE TABLE"
+    ],
+    "structural analysis": [
+      "DEFLECTION",
+      "MOMENT DISTRIBUTION",
+      "SLOPE DEFLECTION",
+      "CASTIGLIANO",
+      "STRAIN ENERGY",
+      "INDETERMINATE BEAM",
+      "INFLUENCE LINE",
+      "MULLER BRESLAU",
+      "CLAPEYRON"
+    ],
+    "concrete technology": [
+      "CEMENT",
+      "WORKABILITY",
+      "SLUMP TEST",
+      "COMPRESSIVE STRENGTH",
+      "MIX DESIGN",
+      "IS 10262",
+      "AGGREGATES",
+      "ADMIXTURES",
+      "NDT",
+      "REBOUND HAMMER"
+    ],
+    "geotechnical engineering": [
+      "PERMEABILITY",
+      "SEEPAGE",
+      "COMPACTION",
+      "CONSOLIDATION",
+      "SHEAR STRENGTH",
+      "MOHR COULOMB",
+      "BEARING CAPACITY",
+      "EARTH PRESSURE",
+      "RETAINING WALL"
+    ],
+    "power systems": [
+      "TRANSMISSION LINE",
+      "SAG",
+      "CORONA",
+      "CABLES",
+      "INDUCTANCE",
+      "CAPACITANCE",
+      "ABCD PARAMETERS",
+      "TARIFF",
+      "INSULATOR",
+      "SUBSTATION",
+      "GROUNDING"
+    ],
+    "electrical machines": [
+      "TRANSFORMER",
+      "SINGLE PHASE",
+      "THREE PHASE",
+      "DC GENERATOR",
+      "DC MOTOR",
+      "INDUCTION MOTOR",
+      "TORQUE SLIP",
+      "EFFICIENCY",
+      "SPEED CONTROL",
+      "EQUIVALENT CIRCUIT"
+    ],
+    "engineering mathematics 1": [
+      "EULER THEOREM",
+      "PARTIAL DIFFERENTIATION",
+      "JACOBIAN",
+      "MAXIMA MINIMA",
+      "FOURIER SERIES",
+      "MATRICES",
+      "EIGENVALUES",
+      "EIGENVECTORS",
+      "CAYLEY HAMILTON",
+      "RANK",
+      "LINEAR EQUATIONS"
+    ],
+    "engineering physics": [
+      "INTERFERENCE",
+      "DIFFRACTION",
+      "NEWTON RINGS",
+      "LASER",
+      "FIBER OPTICS",
+      "QUANTUM",
+      "SCHRODINGER",
+      "HALL EFFECT",
+      "SUPERCONDUCTIVITY",
+      "SEMICONDUCTOR",
+      "POLARIZATION"
+    ],
+    "basic electrical engineering": [
+      "STAR DELTA",
+      "RLC SERIES",
+      "TRANSFORMER",
+      "DC MOTOR",
+      "FARADAY",
+      "POWER FACTOR",
+      "MAGNETIC CIRCUITS",
+      "THREE PHASE POWER",
+      "EARTHING"
+    ],
+    "programming and problem solving": [
+      "PYTHON",
+      "FUNCTIONS",
+      "LISTS",
+      "DICTIONARY",
+      "TUPLE",
+      "FILE HANDLING",
+      "RECURSION",
+      "OOP",
+      "ALGORITHM",
+      "FLOWCHART",
+      "LIST COMPREHENSION"
+    ]
+  },
+  "defaults": [
+    "SERVLET",
+    "JSP",
+    "PHP",
+    "XML",
+    "DTD",
+    "AJAX",
+    "STRUTS",
+    "SOAP",
+    "WSDL",
+    "WEB SERVICES",
+    "MVC",
+    "NODEJS",
+    "ASP.NET",
+    "WAP",
+    "WML",
+    "RUBY",
+    "RAILS",
+    "EJB",
+    "MYSQL",
+    "NORMALIZATION",
+    "ER DIAGRAM",
+    "A* ALGORITHM",
+    "OSI MODEL"
+  ],
+  "genericTutor": "### SPPU Structured Exam Guide (ZZSUBJECTZZ)\n\n**Topic:** ZZTOPICZZ\n\n#### 1. Direct Definition (1–2 Marks)\n- State the standard textbook definition of **ZZTOPICZZ** in 2–3 crisp lines, highlighting key physical/computational principles.\n\n#### 2. Architecture / Working Principle (3 Marks)\n- **Step 1 — Input & Boundary Conditions:** Define initial assumptions, inputs, and constraints.\n- **Step 2 — Core Mechanism:** Explain internal transformation stages, lifecycle, or mathematical derivation step-by-step.\n- **Step 3 — Output & Performance Trade-offs:** State output behavior, efficiency, or complexity.\n\n#### 3. SPPU 8-Mark Scoring Blueprint\n| Exam Section | Target Content | Marks Weight |\n| --- | --- | --- |\n| Definition & Concept | Standard IEEE/SPPU terminology | 1.5 Marks |\n| Labeled Block Diagram | Neat diagram with inputs, blocks & arrows | 2.5 Marks |\n| Working / Derivation / Code | 4–5 numbered points + syntax/formula | 2.5 Marks |\n| Merits, Demerits & Example | Real-world use case & comparison | 1.5 Marks |\n\n> **Pro Exam Tip:** Draw the labeled block diagram first before writing long paragraphs — SPPU evaluators allocate up to 3 marks directly to neat diagrams.",
+  "questions": [
+    {
+      "question": "In SPPU ZZSUBJECTZZ, what is the primary purpose of ZZTOPICZZ in system architecture?",
+      "options": [
+        "Standardizing core operations, reliability, and performance",
+        "Eliminating all hardware memory requirements",
+        "Bypassing university curriculum protocols",
+        "Replacing database storage with raw text files"
+      ],
+      "correctAnswer": 0,
+      "explanation": "ZZTOPICZZ provides structured engineering foundations and standardized workflows in ZZSUBJECTZZ."
+    },
+    {
+      "question": "Which of the following is a key advantage emphasized for ZZTOPICZZ in 8-mark SPPU answers?",
+      "options": [
+        "Increased manual maintenance overhead",
+        "Modular design, scalability, and predictable behavior",
+        "Zero fault tolerance under concurrency",
+        "Inability to integrate with modern engineering tools"
+      ],
+      "correctAnswer": 1,
+      "explanation": "SPPU model answers emphasize modularity, scalability, and clear architectural trade-offs."
+    },
+    {
+      "question": "When answering a 6-to-8 mark SPPU question on ZZTOPICZZ, which component carries significant evaluation weight?",
+      "options": [
+        "Repeating the question statement multiple times",
+        "Neat labeled block diagram / derivation with comparative points",
+        "Omitting real-world applications",
+        "Writing only one-word definitions"
+      ],
+      "correctAnswer": 1,
+      "explanation": "SPPU marking schemes award 2–3 marks specifically for neat labeled diagrams and structured comparisons."
+    },
+    {
+      "question": "Which exam section in SPPU typically evaluates in-depth concepts related to ZZTOPICZZ?",
+      "options": [
+        "End-Semester (70 Marks) and In-Semester (30 Marks) descriptive questions",
+        "Only practical attendance registers",
+        "Library card verification",
+        "Unrelated humanities electives"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Core syllabus topics are tested across In-Sem (Units 1–2) and End-Sem (Units 3–6) examinations."
+    },
+    {
+      "question": "What is the recommended strategy before finalizing a design/problem involving ZZTOPICZZ?",
+      "options": [
+        "Ignore boundary conditions and constraints",
+        "Verify assumptions, edge cases, and resource/time complexity",
+        "Skip unit validation checks",
+        "Use random values without justification"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Stating assumptions and validating boundary conditions ensures high accuracy in engineering exams."
+    }
+  ],
+  "notesPrompt": "You are an expert SPPU (Savitribai Phule Pune University) Engineering Professor & Topper Notes Author.\nGenerate crystal-clear, highly structured, exam-ready 8-mark study notes.\n\nTopic: ZZTOPICZZ\nRelevant SPPU Previous Year Question Paper Context:\nZZCONTEXTZZ\n\nCite relevant past paper years/patterns from the context above.\n\n\nFollow this EXACT Markdown structure:\n# SPPU Topper Notes: ZZTOPICZZ\n**Target Marks:** 8 Marks (End-Sem / In-Sem Ready) | **Recommended Diagrams:** 1 Labeled Architecture Diagram\n\n### 1. Standard Definition (1–2 Marks)\nWrite a precise 2–3 line textbook definition using accurate technical terminology.\n\n### 2. Core Architecture & Working Principle (3 Marks)\nExplain step-by-step with bold numbered stages (no vague filler).\nAlso include ONE accurate structured diagram block in ```sppu-diagram JSON format:\n```sppu-diagram\n{\n  \"title\": \"Exact technical diagram title for ZZTOPICZZ\",\n  \"layout\": \"flowchart\",\n  \"caption\": \"One-line SPPU exam sheet caption\",\n  \"nodes\": [\n    { \"id\": \"n1\", \"label\": \"Short Block Name\", \"sublabel\": \"Key detail/API/equation\", \"tier\": \"input\" },\n    { \"id\": \"n2\", \"label\": \"Next Block\", \"sublabel\": \"Mechanism/step\", \"tier\": \"process\" },\n    { \"id\": \"n3\", \"label\": \"Control/Storage\", \"sublabel\": \"Key rule/state\", \"tier\": \"control\" },\n    { \"id\": \"n4\", \"label\": \"Output Block\", \"sublabel\": \"Result\", \"tier\": \"output\" }\n  ],\n  \"edges\": [\n    { \"from\": \"n1\", \"to\": \"n2\", \"label\": \"Action/Flow\" },\n    { \"from\": \"n2\", \"to\": \"n3\", \"label\": \"Next\" },\n    { \"from\": \"n3\", \"to\": \"n4\", \"label\": \"Output\" }\n  ]\n}\n```\nValid \"layout\": \"flowchart\" | \"layers\" | \"cycle\" | \"architecture\". Valid \"tier\": \"input\" | \"process\" | \"control\" | \"storage\" | \"output\". Use 4–6 domain-accurate nodes specific to ZZTOPICZZ.\n\n### 3. Syntax / Formula / Mathematical Derivation\nProvide a concrete, syntactically valid code block or exact engineering equations with units.\n\n### 4. Comparative Analysis Table\nProvide a clean Markdown table comparing key variants, modes, or alternatives for ZZTOPICZZ.\n\n### 5. Advantages & Limitations\n- Bullet 3–4 technical advantages and 2–3 real engineering limitations.\n\n### 6. Real-World Engineering Application\nDescribe 1–2 concrete production or industrial systems using ZZTOPICZZ.\n\n### 7. Examiner Marking Blueprint (How to Score 8/8)\nInclude a concise checklist + `> **Exam Tip:** ...` callout.\n\n### 8. Frequently Asked Viva Questions (With Model Answers)\nInclude 3 crisp Viva Q&A pairs (`**Q1:** ...` + `**Ans:** ...`)."
+}

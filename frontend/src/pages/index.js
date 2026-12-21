@@ -1,0 +1,11 @@
+export { default as Home } from "./Home";
+export { default as Dashboard } from "./Dashboard";
+export { default as PYQAnalyzer } from "./PYQAnalyzer";
+export { default as AINotesGenerator } from "./AINotesGenerator";
+export { default as AIChat } from "./AIChat";
+export { default as MockTests } from "./MockTests";
+export { default as Subjects } from "./Subjects";
+export { default as Login } from "./Login";
+export { default as Register } from "./Register";
+export { default as Profile } from "./Profile";
+export { default as NotFound } from "./NotFound";

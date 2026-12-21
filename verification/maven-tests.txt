@@ -1,0 +1,5 @@
+[INFO] Building smartprep 2.0.0
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.462 s -- in in.smartprep.service.AcademicServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.19 s -- in in.smartprep.ApiSecurityTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

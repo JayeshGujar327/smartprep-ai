@@ -1,0 +1,30 @@
+**/node_modules/
+**/.env
+**/target/
+**/data/
+*.log
+.idea/
+
+# Generated dependencies and build files
+node_modules/
+target/
+dist/
+*.jar
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+data/
+jwt.key
+
+# Temporary and backup files
+__pycache__/
+npm-audit.json
+package-v2-backup.json
+package-lock-v2-backup.json
+
+# IDE configuration
+.idea/
+*.iml
