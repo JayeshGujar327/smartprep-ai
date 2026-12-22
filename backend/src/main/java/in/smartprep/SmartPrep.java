@@ -36,7 +36,7 @@ public class SmartPrep implements WebMvcConfigurer {
 
   public void addCorsMappings(CorsRegistry reg) {
     reg.addMapping("/api/**")
-        .allowedOrigins(
+        .allowedOrigins(System.getenv().getOrDefault("FRONTEND_ORIGIN", "http://localhost:5173"),
             "http://localhost:5173",
             "http://127.0.0.1:5173",
             "http://localhost:4173",
