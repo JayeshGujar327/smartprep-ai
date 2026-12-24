@@ -28,7 +28,7 @@ if ($LASTEXITCODE -eq 0) { java -jar backend\target\smartprep-2.0.0.jar --server
 
 If Maven reports no POM, find it using `Get-ChildItem -Recurse -Filter pom.xml` and open its parent project directory. If the port is busy stop the other server. For React development use the two-terminal instructions below. The source ZIP intentionally contains **no generated JAR, Maven cache or node_modules**.
 
-If you have Java 27 active, install an independent JDK 21 and set JAVA_HOME and PATH for this PowerShell session (replace the path with your installed JDK 21 directory):
+If you  Java 27 active, install an independent JDK 21 and set JAVA_HOME and PATH for this PowerShell session (replace the path with your installed JDK 21 directory):
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
